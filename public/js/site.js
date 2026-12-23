@@ -101,3 +101,30 @@ document.querySelectorAll('[data-f]').forEach((el) => {
   });
   el.addEventListener('pointerleave', () => { el.style.setProperty('--tx', '0deg'); el.style.setProperty('--ty', '0deg'); });
 });
+
+// Mobile header: a menu button opens the links as a vertical column under the header.
+// Tapping outside the menu or a link closes it.
+const headerEl = document.querySelector('header.nav');
+const navLinks = headerEl?.querySelector('nav');
+if (headerEl && navLinks) {
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'nav-toggle';
+  toggle.setAttribute('aria-label', 'Menu');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<span></span><span></span><span></span>';
+  navLinks.before(toggle);
+  const setOpen = (open) => { headerEl.classList.toggle('nav-open', open); toggle.setAttribute('aria-expanded', String(open)); };
+  toggle.onclick = () => setOpen(!headerEl.classList.contains('nav-open'));
+  document.addEventListener('click', (e) => { if (!headerEl.contains(e.target)) setOpen(false); });
+  navLinks.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+
+  // On phones the language picker lives inside the menu; on wider screens it sits beside the links.
+  const langBox = document.getElementById('langbox');
+  if (langBox) {
+    const phone = matchMedia('(max-width:600px)');
+    const placeLang = () => (phone.matches ? navLinks.appendChild(langBox) : navLinks.after(langBox));
+    placeLang();
+    phone.addEventListener('change', placeLang);
+  }
+}
