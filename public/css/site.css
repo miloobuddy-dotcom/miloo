@@ -197,4 +197,9 @@ html:lang(hi),html:lang(mr),html:lang(ta),html:lang(te),html:lang(bn),html:lang(
 
 .def p{max-width:70ch;margin:8px auto 0;text-align:center;line-height:1.6}.byline{color:var(--ink2);font-size:.9rem;margin:-4px 0 18px}
 /* Phone header: one row, nav scrolls sideways (kept last so it wins over earlier rules) */
-@media(max-width:600px){.nav .wrap{flex-wrap:nowrap}.nav nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:0;min-width:0;justify-content:flex-start}.nav nav::-webkit-scrollbar{display:none}.nav nav a{white-space:nowrap}.support-head{flex-direction:column;text-align:center}.support-head .sub{text-align:center}}
+@media(max-width:600px){.nav .wrap{flex-wrap:wrap;height:auto;row-gap:8px;column-gap:12px;padding-block:10px}
+.brand{order:1;flex:1 1 auto;min-width:0}.brand span{display:inline}
+.langbox{order:2}
+.nav nav{order:3;flex:0 0 100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:4px;min-width:0;padding-bottom:2px}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{white-space:nowrap;padding:6px 8px;font-size:.84rem}.support-head{flex-direction:column;text-align:center}.support-head .sub{text-align:center}}
