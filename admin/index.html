@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miloo AI Admin</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/miloo/miloo_happy.png"><link rel="stylesheet" href="css/admin.css"></head>
+<body>
+<section id="login" class="login" hidden>
+  <form id="login-form" class="card" novalidate>
+    <img src="assets/miloo/miloo_happy.png" alt="" width="96">
+    <h1>Miloo AI Admin</h1>
+    <p id="demo-note" class="note" hidden>Demo mode: Firebase is not connected yet, so the dashboard shows sample data.</p>
+    <label>Email<input type="email" name="email" autocomplete="username"></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password"></label>
+    <button class="btn" type="submit"><span id="login-label">Sign in</span></button>
+    <p id="login-err" class="err" role="alert"></p>
+  </form>
+</section>
+<div id="app" hidden>
+  <header class="top"><img src="assets/miloo/miloo_happy.png" alt="" width="34"><strong>Miloo AI Admin</strong><span id="demo-badge" class="badge" hidden>DEMO DATA</span>
+    <nav id="tabs"></nav><button class="btn small ghost" id="logout">Sign out</button></header>
+  <main id="view"></main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body></html>

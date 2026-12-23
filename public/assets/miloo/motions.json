@@ -1,0 +1,22 @@
+{
+  "_doc": "Single source of truth for Miloo motion. One loop = 3 seconds; 'cycles' = repeats per loop (so every loop is seamless). dx/dy are fractions of the mascot size, rot is degrees, scale is a squash-and-stretch amount. shape: sin | bounce (|sin|, always upward with negative dy) | shake | pulse (one quick pop per cycle). effects: kind heart|sparkle|tear|zzz|question|crack, rate = spawns per second (0 = one persistent effect at 'at').",
+  "loopSeconds": 3,
+  "emotions": {
+    "happy":     { "label": "Happy",     "file": "miloo_happy.png",     "shape": "bounce", "cycles": 2,  "dy": -0.07,  "dx": 0,     "rot": 3,   "scale": 0.04, "offY": 0,    "offRot": 0,  "effects": [ { "kind": "sparkle", "rate": 0.8 } ] },
+    "sad":       { "label": "Sad",       "file": "miloo_sad.png",       "shape": "sin",    "cycles": 1,  "dy": 0.006,  "dx": 0,     "rot": 2.5, "scale": 0,    "offY": 0.04, "offRot": -3, "effects": [ { "kind": "tear", "rate": 0.6, "eyes": [[0.418, 0.497], [0.607, 0.472]] } ] },
+    "depressed": { "label": "Depressed", "file": "miloo_depressed.png", "shape": "sin",    "cycles": 1,  "dy": 0.012,  "dx": 0,     "rot": 1.5, "scale": 0.01, "offY": 0.05, "offRot": -4, "effects": [] },
+    "broken":    { "label": "Broken",    "file": "miloo_broken.png",    "shape": "shake",  "cycles": 14, "dy": 0,      "dx": 0.006, "rot": 0.8, "scale": 0,    "offY": 0.02, "offRot": 0,  "effects": [ { "kind": "crack", "rate": 0, "at": [0.07, 0.12] } ] },
+    "excited":   { "label": "Excited",   "file": "miloo_excited.png",   "shape": "bounce", "cycles": 6,  "dy": -0.1,  "dx": 0,     "rot": 4,   "scale": 0.07, "offY": 0,    "offRot": 0,  "effects": [ { "kind": "sparkle", "rate": 3 } ] },
+    "love":      { "label": "Love",      "file": "miloo_love.png",      "shape": "sin",    "cycles": 2,  "dy": -0.01,  "dx": 0,     "rot": 2,   "scale": 0.03, "offY": 0,    "offRot": 0,  "effects": [ { "kind": "heart", "rate": 1.6 } ] },
+    "angry":     { "label": "Angry",     "file": "miloo_angry.png",     "shape": "shake",  "cycles": 12, "dy": 0,      "dx": 0.012, "rot": 1.2, "scale": 0,    "offY": 0,    "offRot": 0,  "effects": [] },
+    "crying":    { "label": "Crying",    "file": "miloo_crying.png",    "shape": "sin",    "cycles": 4,  "dy": -0.012, "dx": 0,     "rot": 1.5, "scale": 0,    "offY": 0.01, "offRot": 0,  "effects": [ { "kind": "tear", "rate": 3, "eyes": [[0.389, 0.5], [0.625, 0.5]] } ] },
+    "sleepy":    { "label": "Sleepy",    "file": "miloo_sleepy.png",    "shape": "sin",    "cycles": 1,  "dy": 0.015,  "dx": 0,     "rot": 5,   "scale": 0,    "offY": 0,    "offRot": -2, "effects": [ { "kind": "zzz", "rate": 0.7, "at": [0.7, 0.3] } ] },
+    "thinking":  { "label": "Thinking",  "file": "miloo_thinking.png",  "shape": "sin",    "cycles": 1,  "dy": -0.005, "dx": 0.03,  "rot": 4,   "scale": 0,    "offY": 0,    "offRot": 0,  "effects": [ { "kind": "question", "rate": 0, "at": [0.8, 0.25] } ] },
+    "confused":  { "label": "Confused",  "file": "miloo_confused.png",  "shape": "sin",    "cycles": 2,  "dy": 0,      "dx": 0,     "rot": 9,   "scale": 0,    "offY": 0,    "offRot": 0,  "effects": [ { "kind": "question", "rate": 0, "at": [0.8, 0.22] } ] },
+    "surprised": { "label": "Surprised", "file": "miloo_surprised.png", "shape": "pulse",  "cycles": 1,  "dy": -0.06,  "dx": 0,     "rot": 0,   "scale": 0.1,  "offY": 0,    "offRot": 0,  "effects": [] },
+    "shy":       { "label": "Shy",       "file": "miloo_shy.png",       "shape": "sin",    "cycles": 1,  "dy": 0,      "dx": 0.015, "rot": 3,   "scale": 0,    "offY": 0,    "offRot": 0,  "effects": [] },
+    "winking":   { "label": "Winking",   "file": "miloo_winking.png",   "shape": "bounce", "cycles": 2,  "dy": -0.04,  "dx": 0,     "rot": 3,   "scale": 0.03, "offY": 0,    "offRot": 0,  "effects": [ { "kind": "sparkle", "rate": 1 } ] },
+    "neutral":   { "label": "Neutral",   "file": "miloo_neutral.png",   "shape": "sin",    "cycles": 1,  "dy": -0.008, "dx": 0,     "rot": 0,   "scale": 0.012, "offY": 0,   "offRot": 0,  "effects": [] },
+    "cheer":     { "label": "Cheer",     "file": "miloo_cheer.png",     "shape": "bounce", "cycles": 4,  "dy": -0.09,  "dx": 0,     "rot": 3,   "scale": 0.05, "offY": 0,    "offRot": 0,  "effects": [ { "kind": "sparkle", "rate": 2 } ] }
+  }
+}

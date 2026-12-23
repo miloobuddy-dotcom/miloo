@@ -1,0 +1,22 @@
+# Miloo AI
+
+> Miloo AI is a free AI assistant and goal coach for Android. It turns a goal, such as a government exam, a career move or a new skill, into 15–30 minute daily tasks, plans them around your day, and coaches you by chat or voice in ten languages. Miloo is also the name of its friendly mascot.
+
+Status: Android app coming soon. Contact: support@miloobuddy.in. Instagram: https://www.instagram.com/miloobuddy/
+
+## What it does
+- Builds a roadmap from today to your target date and fits tasks into your free time.
+- Cuts big goals into 15–30 minute tasks, with a focus timer and a rescue plan for missed days.
+- Lets you talk to the coach by voice or chat, and update tasks by saying "done" or "move to tomorrow".
+- Includes a career quiz covering 25 careers and works with ten languages: English, Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada and Malayalam.
+- Free to use. No account is needed to start.
+
+## Pages
+- [Home](https://miloobuddy.in/): what Miloo AI is and how it helps
+- [Features](https://miloobuddy.in/features.html): everything the app can do
+- [Meet Miloo](https://miloobuddy.in/miloo.html): the mascot and her 15 moods
+- [Support and FAQ](https://miloobuddy.in/support.html): common questions and how to report an issue
+- [Download](https://miloobuddy.in/download.html): release status
+- [Build a daily streak](https://miloobuddy.in/guides/build-study-streak.html)
+- [Reach any goal in 30 minutes a day](https://miloobuddy.in/guides/goal-30-minutes.html)
+- [Focus when your phone pulls you away](https://miloobuddy.in/guides/focus-without-phone.html)

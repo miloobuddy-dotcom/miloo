@@ -1,0 +1,64 @@
+{
+  "name": "Miloo",
+  "tagline": "A friendly coach for small daily wins.",
+  "colors": [
+    { "key": "bg", "name": "Cream", "light": "#FBF3EA", "dark": "#1F1916", "use": "App background" },
+    { "key": "card", "name": "Card", "light": "#FFFCF8", "dark": "#2B2420", "use": "Cards and sheets" },
+    { "key": "line", "name": "Line", "light": "#F0E4D8", "dark": "#3B322D", "use": "Dividers and outlines" },
+    { "key": "text", "name": "Cocoa", "light": "#4A3B35", "dark": "#F3E7DD", "use": "Main text" },
+    { "key": "muted", "name": "Muted", "light": "#9A8A80", "dark": "#B5A59B", "use": "Hints and secondary text" },
+    { "key": "orange", "name": "Peach orange", "light": "#F58F63", "dark": "#F58F63", "use": "Primary buttons and highlights" },
+    { "key": "peachSoft", "name": "Soft peach", "light": "#FBE3D6", "dark": "#473129", "use": "Selected and friendly surfaces" },
+    { "key": "sage", "name": "Sage", "light": "#8FAE8B", "dark": "#9DBB99", "use": "Done, calm and success" },
+    { "key": "sageSoft", "name": "Soft sage", "light": "#E4EEE0", "dark": "#2F3A2C", "use": "Success backgrounds" },
+    { "key": "lavender", "name": "Lavender", "light": "#9A8FD6", "dark": "#B6ADEE", "use": "Focus, thinking and Miloo Pro" },
+    { "key": "lavenderSoft", "name": "Soft lavender", "light": "#E6E3F8", "dark": "#38344F", "use": "Focus backgrounds" },
+    { "key": "star", "name": "Star", "light": "#FFD44D", "dark": "#FFD44D", "use": "Streaks and rewards (website accent)" }
+  ],
+  "fonts": { "heading": "Nunito", "body": "Nunito", "fallback": "Segoe UI, system-ui, sans-serif", "baseSize": 16, "headingWeight": 800, "scale": 1.25 },
+  "shape": { "radius": 24, "buttonRadius": 999, "shadow": "soft", "border": 1 },
+  "product": {
+    "style": "Warm, rounded and calm. Cream surfaces, peach for action, sage for progress, lavender for focus.",
+    "principles": [
+      "One clear action per screen.",
+      "Small steps: tasks of 15 to 30 minutes.",
+      "Celebrate wins, never shame misses.",
+      "Everything works on the phone, with no account needed."
+    ],
+    "motion": "Gentle bounces and fades under 300 ms. Respect reduced motion."
+  },
+  "mascot": {
+    "name": "Miloo",
+    "role": "Focus buddy and daily coach",
+    "personality": "Warm, playful, encouraging. A little dramatic when you skip, always glad when you return.",
+    "defaultMood": "happy",
+    "size": 160,
+    "moods": [
+      { "id": "happy", "when": "Default, a task is done" },
+      { "id": "excited", "when": "Streak grows, a goal milestone is reached" },
+      { "id": "love", "when": "The user thanks Miloo or finishes a hard day" },
+      { "id": "cheer", "when": "Celebrations" },
+      { "id": "thinking", "when": "Miloo is working out a reply" },
+      { "id": "confused", "when": "Miloo did not understand" },
+      { "id": "sleepy", "when": "Late night or rest time" },
+      { "id": "shy", "when": "Compliments" },
+      { "id": "neutral", "when": "Plain information" },
+      { "id": "sad", "when": "A task was missed" },
+      { "id": "angry", "when": "Repeated skips (playful, never harsh)" },
+      { "id": "crying", "when": "A streak was lost" },
+      { "id": "depressed", "when": "The user has been away for days" },
+      { "id": "broken", "when": "Something went wrong" }
+    ],
+    "rules": [
+      "Miloo never names AI models or technology. Asked what she is, she says: I am Miloo.",
+      "Never guilt-trip. Sad moods are gentle and always end with an easy next step.",
+      "Keep the mascot at least 96 px tall and give it clear space equal to a quarter of its width.",
+      "Do not recolour, stretch or add text inside the mascot art."
+    ]
+  },
+  "voice": {
+    "tone": "Friendly, short and kind. Plain words. Hinglish is welcome.",
+    "dos": ["Use the user's name with a comma: Start tiny, Ravi.", "Offer one next step.", "Match the language the user picked."],
+    "donts": ["Don't say online or offline.", "Don't name apps in notifications.", "Don't use pressure or shame."]
+  }
+}

@@ -1,0 +1,39 @@
+# Web (Firebase Hosting site: public + admin + brand)
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node tooling (the site has no build step, but tools may add these)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Firebase local state and logs
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+database-debug.log*
+
+# Secrets: never commit service accounts or local env files
+.env
+.env.*
+*serviceAccount*.json
+*-adminsdk-*.json
+
+# Local output
+*.log
+*.local
+tmp/
+
+# Cloud Functions dependencies (installed on deploy)
+functions/node_modules/
+functions/*.log
+
+# Release builds are big; they are shared from public/apks/ but not kept in git history
+public/apks/*.apk

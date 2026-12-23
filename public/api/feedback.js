@@ -1,0 +1,70 @@
+// Support-form endpoint: receives a report from the website and emails it through Resend.
+// Deployed on Vercel (web/public/api). Set these in Vercel > Project > Settings > Environment Variables:
+//   RESEND_API_KEY   (required)  your Resend API key. Never put it in the website files.
+//   FEEDBACK_TO      (optional)  where reports go. Default: miloobuddy@gmail.com
+//   FEEDBACK_FROM    (optional)  sender. Default: onboarding@resend.dev (only delivers to your Resend account email)
+//   ALLOWED_ORIGIN   (optional)  the site address allowed to post. Default: https://miloobuddy.in
+
+const TYPES = ['issue', 'doubt'];
+const CORS = (origin) => ({
+  'Access-Control-Allow-Origin': origin,
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Vary': 'Origin',
+});
+const json = (body, status, origin) => new Response(JSON.stringify(body), {
+  status, headers: { 'Content-Type': 'application/json', ...CORS(origin) },
+});
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const looksLikeEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+
+export async function handle(request, env = {}) {
+  const origin = env.ALLOWED_ORIGIN || 'https://miloobuddy.in';
+  const reqOrigin = request.headers.get('Origin');
+  const allowed = reqOrigin === origin || (env.ALLOWED_ORIGIN === undefined && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(reqOrigin || ''));
+  const allow = allowed ? reqOrigin : origin;
+
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS(allow) });
+  if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405, allow);
+  if (!allowed) return json({ ok: false, error: 'Origin not allowed' }, 403, allow);
+  if (!env.RESEND_API_KEY) return json({ ok: false, error: 'Email is not configured' }, 500, allow);
+
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, error: 'Bad request' }, 400, allow); }
+  if (b && b.website) return json({ ok: true }, 200, allow); // honeypot: bots fill this hidden field
+
+  const type = TYPES.includes(b?.type) ? b.type : 'issue';
+  const message = String(b?.message || '').trim();
+  const version = String(b?.version || '').slice(0, 20);
+  const contact = String(b?.contact || '').trim().slice(0, 120);
+  if (!message) return json({ ok: false, error: 'Please write a few words so we can help.' }, 400, allow);
+  if (message.length > 2000) return json({ ok: false, error: 'Please keep it under 2000 characters.' }, 400, allow);
+
+  const kind = type === 'doubt' ? 'Doubt' : 'Issue';
+  const payload = {
+    from: env.FEEDBACK_FROM || 'Miloo AI <onboarding@resend.dev>',
+    to: [env.FEEDBACK_TO || 'miloobuddy@gmail.com'],
+    subject: `[Miloo AI] ${kind} from the website`,
+    text: `Type: ${kind}\nApp version: ${version || '-'}\nContact: ${contact || '-'}\n\n${message}\n`,
+    html: `<p><strong>Type:</strong> ${esc(kind)}<br><strong>App version:</strong> ${esc(version || '-')}<br><strong>Contact:</strong> ${esc(contact || '-')}</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
+    ...(looksLikeEmail(contact) ? { reply_to: contact } : {}),
+  };
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) return json({ ok: false, error: 'Could not send right now.' }, 502, allow);
+    return json({ ok: true }, 200, allow);
+  } catch {
+    return json({ ok: false, error: 'Could not send right now.' }, 502, allow);
+  }
+}
+
+// Vercel Edge Function: served at /api/feedback on the same domain as the site.
+export const config = { runtime: 'edge' };
+export default function handler(request) {
+  return handle(request, process.env);
+}

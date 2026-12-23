@@ -1,0 +1,3 @@
+# Build helpers and docs are not part of the live site
+tools/
+*.md

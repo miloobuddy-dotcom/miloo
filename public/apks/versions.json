@@ -1,0 +1,11 @@
+{
+  "latest": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-22",
+      "apk": "miloo-v1.0.0.apk",
+      "notes": ["First public release of Miloo, with Miloo and Miloo Pro brains."]
+    }
+  ]
+}
