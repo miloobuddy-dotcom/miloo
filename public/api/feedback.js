@@ -3,7 +3,8 @@
 //   RESEND_API_KEY   (required)  your Resend API key. Never put it in the website files.
 //   FEEDBACK_TO      (optional)  where reports go. Default: miloobuddy@gmail.com
 //   FEEDBACK_FROM    (optional)  sender. Default: onboarding@resend.dev (only delivers to your Resend account email)
-//   ALLOWED_ORIGIN   (optional)  the site address allowed to post. Default: https://miloobuddy.in
+//   ALLOWED_ORIGIN   (optional)  comma-separated site addresses allowed to post.
+//                                    Default: https://miloobuddy.in,https://www.miloobuddy.in
 
 const TYPES = ['issue', 'doubt'];
 const CORS = (origin) => ({
@@ -19,10 +20,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const looksLikeEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
 export async function handle(request, env = {}) {
-  const origin = env.ALLOWED_ORIGIN || 'https://miloobuddy.in';
+  const origins = (env.ALLOWED_ORIGIN || 'https://miloobuddy.in,https://www.miloobuddy.in').split(',').map((o) => o.trim()).filter(Boolean);
   const reqOrigin = request.headers.get('Origin');
-  const allowed = reqOrigin === origin || (env.ALLOWED_ORIGIN === undefined && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(reqOrigin || ''));
-  const allow = allowed ? reqOrigin : origin;
+  const allowed = origins.includes(reqOrigin) || (env.ALLOWED_ORIGIN === undefined && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(reqOrigin || ''));
+  const allow = allowed ? reqOrigin : origins[0];
 
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS(allow) });
   if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405, allow);
@@ -56,9 +57,14 @@ export async function handle(request, env = {}) {
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) return json({ ok: false, error: 'Could not send right now.' }, 502, allow);
+    if (!res.ok) {
+      // Shows in Vercel > Logs. Resend's reason (e.g. unverified sender, or recipient not allowed) is not sent to the visitor.
+      console.error('Resend rejected feedback email:', res.status, await res.text().catch(() => ''));
+      return json({ ok: false, error: 'Could not send right now.' }, 502, allow);
+    }
     return json({ ok: true }, 200, allow);
-  } catch {
+  } catch (err) {
+    console.error('Feedback email request failed:', err?.message || err);
     return json({ ok: false, error: 'Could not send right now.' }, 502, allow);
   }
 }
