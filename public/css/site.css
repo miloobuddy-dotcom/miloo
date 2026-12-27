@@ -243,7 +243,7 @@ html:lang(hi),html:lang(mr),html:lang(ta),html:lang(te),html:lang(bn),html:lang(
 .wl-msg.ok{color:#2f8a4f}.wl-msg.err{color:#c0392b}
 .fine{margin:0;font-size:.88rem;color:var(--ink2)}
 .faq-more{text-align:center;margin-top:18px;font-weight:700}
-@media(max-width:600px){.wl-row{flex-direction:column}.wl-row .btn{justify-content:center}.hero .waitlist{margin-inline:auto}}
+@media(max-width:600px){.wl-row{flex-direction:column;gap:12px}.wl-row input[type=email],.wl-row input[type=text]{flex:0 0 auto;width:100%;height:auto;padding:14px 18px}.wl-row .btn{width:100%;justify-content:center;flex:0 0 auto;padding:14px 22px}.hero .waitlist{margin-inline:auto}}
 
 /* Privacy Policy page */
 article.guide.policy h2.part{font-size:1.5rem;margin-top:44px;padding-top:18px;border-top:2px solid #ffe3d5}
