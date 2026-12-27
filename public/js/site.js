@@ -1,4 +1,4 @@
-import { getLatestRelease, submitIssue } from './data.js';
+import { getLatestRelease, submitIssue, joinWaitlist } from './data.js';
 import './miloo-mascot.js';
 import './miloo.js';
 import './i18n.js';
@@ -75,22 +75,20 @@ if (form) {
   });
 }
 
-// Shareable streak card
-const cv = document.getElementById('share-canvas');
-if (cv) {
-  const draw = (n) => {
-    const c = cv.getContext('2d'); cv.width = 800; cv.height = 420;
-    const g = c.createLinearGradient(0, 0, 800, 420); g.addColorStop(0, '#ffd9c6'); g.addColorStop(1, '#ffe9a8');
-    c.fillStyle = g; c.fillRect(0, 0, 800, 420);
-    c.fillStyle = '#3b2a26'; c.font = '800 54px system-ui'; c.fillText(`${n}-day streak!`, 50, 150);
-    c.font = '600 28px system-ui'; c.fillStyle = '#7a625b'; c.fillText('Small steps, every day, with Miloo.', 50, 205);
-    c.font = '800 26px system-ui'; c.fillStyle = '#f58f6d'; c.fillText('Miloo AI – Daily Goal & Focus Coach', 50, 360);
-    const im = new Image(); im.src = 'assets/miloo/miloo_cheer.webp'; im.onload = () => c.drawImage(im, 480, 40, 300, 300);
-  };
-  const inp = document.getElementById('streak-n');
-  draw(7); inp.addEventListener('input', () => draw(Math.max(1, Math.min(999, +inp.value || 1))));
-  document.getElementById('share-dl').addEventListener('click', (e) => { e.target.href = cv.toDataURL('image/png'); });
-}
+// Waitlist ("Tell me when it's live"): messages come from the hidden translated spans in the form.
+document.querySelectorAll('form.waitlist').forEach((wl) => {
+  const out = wl.querySelector('.wl-msg'), btn = wl.querySelector('button');
+  const say = (kind, key) => { out.className = 'wl-msg ' + kind; out.textContent = wl.querySelector(`[data-msg="${key}"]`)?.textContent || ''; };
+  wl.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(wl), email = String(f.get('email') || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('err', 'bad');
+    btn.disabled = true;
+    const r = await joinWaitlist({ email, name: f.get('name'), lang: localStorage.getItem('miloo.site.lang') || 'en', website: f.get('website') });
+    btn.disabled = false;
+    if (r.ok) { wl.querySelector('input[type=email]').value = ''; say('ok', 'ok'); } else say('err', 'err');
+  });
+});
 
 // 3D tilt on feature cards (pointer position inside each card)
 document.querySelectorAll('[data-f]').forEach((el) => {

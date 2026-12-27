@@ -1,0 +1,132 @@
+[
+ {
+  "title": "1. About this policy",
+  "paras": [
+   "This Privacy Policy explains how the Miloo mobile application (“Miloo”, “the app”, “we”) processes information when you use it. It applies to the Android app and all of its features, including the AI assistant, talking with Miloo, the home-screen widget and screen-time insights.",
+   "Miloo is designed to work on your device. Your plans, chats, voice and screen-time data are processed on your phone and are not sent to servers operated by us."
+  ],
+  "points": []
+ },
+ {
+  "title": "2. Information processed on your device",
+  "paras": [
+   "The following information is created or read by the app and stored only on your device:"
+  ],
+  "points": [
+   "Profile: your name, age range and preferred language, which you provide during setup.",
+   "Plans and tasks: goals, tasks, schedules, completion history, focus sessions and notes.",
+   "Assistant conversations: messages you type or speak to Miloo and Miloo’s replies.",
+   "App usage statistics (only if you grant Usage Access): which apps were in the foreground and for how long. Used to show screen-time insights, estimate short-video time and plan around your free time. The app does not read the content of other apps, messages, notifications, photos or files.",
+   "What Miloo learns about you: to talk like a friend who knows you, Miloo keeps a small profile on your phone: how you write (language, words like “bro”, emoji, short or long messages), topics and feelings you mention, when you usually get tasks done, and, on your own phone with Usage Access, which apps you usually use at which times of day. It is used only to word Miloo’s replies and suggestions. It never leaves your phone, and you can reset it in Settings → Reset what Miloo learned about you."
+  ]
+ },
+ {
+  "title": "3. On-device AI assistant",
+  "paras": [
+   "Miloo’s assistant runs a language model locally on your phone: Miloo (Qwen3 0.6B, run by Google LiteRT-LM) or Miloo Pro (Dhir 2B, run by the Vaani engine). Your conversations are not sent to any AI service.",
+   "Each model is downloaded once, when you choose to: Miloo (about 343 MB) from Hugging Face, and Miloo Pro (about 1.3 GB) from a file host chosen by Miloo’s publisher. As with any download, the host receives standard connection data such as your IP address. No personal data or conversation content is included in those requests. You can delete either model at any time in Settings.",
+   "Which tasks are added, completed or moved is decided by simple rules in the app, not by the model, and every change can be undone."
+  ],
+  "points": []
+ },
+ {
+  "title": "3a. Looking up the latest information",
+  "paras": [
+   "When you ask about something outside the app, such as an exam date, a result or the news, Miloo can look it up. Only the search words taken from your question (for example “SSC CGL notification”) are sent to free public services: Wikipedia (Wikimedia Foundation), DuckDuckGo Instant Answers and Google News (headlines feed), with the GDELT Project news index as a back-up. Your name, chats, tasks and other data are never included. These services receive standard connection data such as your IP address, under their own privacy policies.",
+   "Questions about your own plan are never looked up. You can turn this off in Settings → Let Miloo check the latest."
+  ],
+  "points": []
+ },
+ {
+  "title": "4. Talking with Miloo and the microphone",
+  "paras": [
+   "The microphone permission is requested only when you tap the mic to talk with Miloo. The mic is on only while a talk is on. If you leave the app during a talk, it carries on by voice only, and Android shows a “Talking with Miloo” notification with an End button the whole time. Ending the talk turns the mic off."
+  ],
+  "points": [
+   "Speech is converted to text by Android’s on-device speech recognition. The app requests on-device recognition only, so audio is not sent to a server.",
+   "Audio is processed in real time and is not recorded or stored by the app.",
+   "Miloo’s spoken replies use your phone’s built-in text-to-speech engine.",
+   "What you say appears as text in your chat history on the device, where you can delete it.",
+   "If your phone cannot recognise speech offline, Miloo does not turn on any online recognition. You can use your keyboard’s own voice typing instead; that is handled by your keyboard app under its own privacy policy."
+  ]
+ },
+ {
+  "title": "4a. Nudges and reminders",
+  "paras": [
+   "Miloo can send a few friendly notifications: at most two ideas a day, in your free time (outside your commitments and never between 9:30 pm and 8 am), plus a reminder 15 minutes before a task you gave a time. They are planned on your phone from your tasks, goal and, on your own phone, your usual daily rhythm, and shown by Android at that time. Nothing is sent to a server. Notification text never names the apps you use.",
+   "Anyone who can see your lock screen can see a notification. Turn nudges off in Settings → Nudges in your free time, or block them in Android Settings."
+  ],
+  "points": []
+ },
+ {
+  "title": "5. Advertising",
+  "paras": [
+   "Miloo is free and shows a limited number of labelled advertisements, provided by Google AdMob. AdMob may collect device information such as an advertising identifier, IP address and ad interactions in order to serve, measure and limit ads, as described in Google’s privacy policy.",
+   "Personalised ads are off unless you turn them on. If you tell us you are under 18, ads are never personalised. Ads are not shown during focus sessions or while you are talking with Miloo."
+  ],
+  "points": []
+ },
+ {
+  "title": "6. Optional analytics",
+  "paras": [
+   "If you enable “Share usage analytics”, the app sends aggregated, non-content events, such as goal type, task-completion counts and time-of-day buckets. Task titles, notes, conversations, voice, app names and screen-time details are never included. Analytics are off by default."
+  ],
+  "points": []
+ },
+ {
+  "title": "7. Permissions used",
+  "paras": [],
+  "points": [
+   "Internet: to download the AI model, to show ads and, if you ask, to look up the latest information.",
+   "Usage Access (special permission, granted by you in Android Settings): screen-time insights and personalising Miloo’s replies.",
+   "Microphone: talking with Miloo, requested only when you tap the mic.",
+   "Notifications: nudges and reminders, the notification shown while a talk goes on outside the app, and the brain download progress.",
+   "Run at startup: only to set your planned nudges again after the phone restarts.",
+   "Foreground service and keep-awake: only while you download Miloo’s brain (one time), so it carries on in the background. A notification shows the progress and has a Pause button.",
+   "Home-screen widget and app icon: show Miloo’s mood and your streak. Anyone who can see your screen can see them.",
+   "Miloo does not request access to your contacts, location, SMS, call logs, photos or files."
+  ]
+ },
+ {
+  "title": "8. Retention and deletion",
+  "paras": [
+   "Data stays on your device until you delete it. You can export your data (Settings → Export backup), delete all app data (Settings → Delete all my data), delete the AI model, or uninstall the app, which removes everything stored by the app on the device."
+  ],
+  "points": []
+ },
+ {
+  "title": "9. Your choices and rights",
+  "paras": [
+   "You can withdraw any consent at any time in Settings, or revoke Usage Access and the microphone in Android Settings. Depending on where you live, you may have rights under applicable data-protection law, including India’s Digital Personal Data Protection Act, 2023, to access, correct and erase your personal data and to withdraw consent. Because your data is kept on your device, you can exercise most of these rights directly in the app."
+  ],
+  "points": []
+ },
+ {
+  "title": "10. Children",
+  "paras": [
+   "Miloo is not directed at children under 13. Users under 18 should use Miloo with the involvement of a parent or guardian. Personalised advertising is disabled for users who indicate they are under 18."
+  ],
+  "points": []
+ },
+ {
+  "title": "11. Security",
+  "paras": [
+   "Data is stored in the app’s private storage, which other apps cannot read. Keep your phone locked to protect it. No method of storage is completely secure, but processing on your device avoids the risks of sending data to servers."
+  ],
+  "points": []
+ },
+ {
+  "title": "12. Changes to this policy",
+  "paras": [
+   "We may update this policy when features change. The effective date above will change, and significant changes will be shown in the app before they take effect."
+  ],
+  "points": []
+ },
+ {
+  "title": "13. Contact",
+  "paras": [
+   "For questions or requests about this policy, contact us at {contact}."
+  ],
+  "points": []
+ }
+]

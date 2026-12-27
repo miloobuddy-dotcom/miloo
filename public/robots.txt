@@ -40,4 +40,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://miloobuddy.in/sitemap.xml
+Sitemap: https://www.miloobuddy.in/sitemap.xml

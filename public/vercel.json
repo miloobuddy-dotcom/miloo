@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "miloobuddy.in" }],
+      "destination": "https://www.miloobuddy.in/$1",
+      "permanent": true
+    }
+  ]
+}

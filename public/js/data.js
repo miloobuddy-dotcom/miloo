@@ -58,3 +58,15 @@ export async function submitIssue({ type, message, version, contact }) {
   } catch { /* network error: handled below */ }
   return { ok: false, error: 'Could not send right now. Please try again, or email support@miloobuddy.in.' };
 }
+
+/** Waitlist signup: only an email address. `website` is a hidden honeypot field that bots fill in. */
+export async function joinWaitlist({ email, name = '', lang = '', website = '' }) {
+  const address = String(email || '').trim().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return { ok: false, error: 'Please enter a valid email.' };
+  if (DEMO) return { ok: true };
+  try {
+    const res = await fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'waitlist', contact: address, name: String(name || '').trim().slice(0, 60), lang, website }) });
+    if (res.ok) return { ok: true };
+  } catch { /* network error: handled below */ }
+  return { ok: false, error: 'Could not save that right now.' };
+}

@@ -15,6 +15,11 @@ No build step. Plain HTML, CSS and JS, plus one edge function.
 - Local preview: `cd web/public && python3 -m http.server 8080`, then open http://localhost:8080. The support form can't send from a static server; it works on Vercel.
 - Checks: `node web/public/tools/seo-audit.mjs` (titles, descriptions, H1, JSON-LD) and `node --test web/public/tools/test/i18n.test.mjs`.
 
+### Waitlist, privacy page and domain
+- **Waitlist:** while `COMING_SOON = true` in `public/tools/gen-public.mjs`, the home and Download pages show a "Tell me when it's live" email form. It posts to `/api/feedback` (type `waitlist`) and each signup arrives as an email through the same Resend setup. Nothing is stored anywhere else, so keep that mailbox as the list.
+- **Privacy page:** `privacy.html` is generated. Part A (the website) is written in `gen-public.mjs`. Part B is the app's own policy, exported to `public/tools/privacy-app.json` from `lib/ui/privacy_policy.dart` by `tool/export_privacy.py` in the app project. Re-run that script after the app policy changes.
+- **One address:** pages use `https://www.miloobuddy.in` in canonical tags and the sitemap, and `public/vercel.json` redirects `miloobuddy.in` to it. If you ever switch the main address, change `SITE` in the generator and the redirect together, or the two will loop.
+
 ### Support form email (Vercel)
 `public/api/feedback.js` emails each report through Resend. In the Vercel project for `web/public`, add these under Settings > Environment Variables:
 

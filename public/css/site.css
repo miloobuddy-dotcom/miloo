@@ -227,3 +227,51 @@ html:lang(hi),html:lang(mr),html:lang(ta),html:lang(te),html:lang(bn),html:lang(
   header.nav nav .langbox .lang-menu[hidden]{display:none}
   header.nav nav .langbox .lang-opt{padding:10px 12px;font-size:.95rem}
 }
+
+/* Waitlist: one email field and a button */
+.waitlist{margin-top:22px;max-width:640px}
+.hero .waitlist{margin-inline:0}
+.dl .waitlist{margin:28px auto 0}
+.wl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.wl-row input[name=name]{flex:1 1 130px}
+.wl-row input[type=email],.wl-row input[type=text]{flex:1 1 170px;min-width:0;padding:14px 18px;border:2px solid #ffd9c7;border-radius:999px;background:#fff;font:600 1rem inherit;font-family:inherit;color:var(--ink)}
+.wl-row input[type=email]:focus,.wl-row input[type=text]:focus{outline:none;border-color:var(--peach-d);box-shadow:0 0 0 4px rgba(245,143,109,.18)}
+.wl-row .btn{flex:0 0 auto;white-space:nowrap;padding:14px 22px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl-note{margin:8px 4px 0;font-size:.85rem;color:var(--ink2)}
+.wl-msg{min-height:1.4em;margin:6px 4px 0;font-weight:700}
+.wl-msg.ok{color:#2f8a4f}.wl-msg.err{color:#c0392b}
+.fine{margin:0;font-size:.88rem;color:var(--ink2)}
+.faq-more{text-align:center;margin-top:18px;font-weight:700}
+@media(max-width:600px){.wl-row{flex-direction:column}.wl-row .btn{justify-content:center}.hero .waitlist{margin-inline:auto}}
+
+/* Privacy Policy page */
+article.guide.policy h2.part{font-size:1.5rem;margin-top:44px;padding-top:18px;border-top:2px solid #ffe3d5}
+article.guide.policy ul{padding-left:1.2em;line-height:1.65}article.guide.policy li{margin:6px 0}
+
+/* Coming soon: pulsing tag, drifting background, staggered entrance */
+.badge-soon{display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;padding:7px 16px;border-radius:999px;background:#fff;border:1.5px solid #ffd9c7;color:var(--peach-d);font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 18px rgba(245,143,109,.16)}
+.badge-soon .dot{position:relative;width:9px;height:9px;border-radius:50%;background:#3fb97a}
+.badge-soon .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #3fb97a;opacity:0;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.see-how{display:inline-block;margin-top:14px;font-weight:800;color:var(--peach-d);text-decoration:none;border-bottom:2px solid #ffd9c7;padding-bottom:2px}
+.see-how:hover{border-color:var(--peach-d)}
+.hero .waitlist{margin-top:6px}
+.hero.soon{position:relative;overflow:hidden;padding:clamp(40px,6vw,88px) 0}
+.hero.soon .wrap{position:relative;z-index:1}
+.soon-bg{position:absolute;inset:0;pointer-events:none}
+.soon-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.soon-bg i:nth-child(1){width:380px;height:380px;left:-90px;top:-60px;background:#ffd0b8}
+.soon-bg i:nth-child(2){width:320px;height:320px;right:6%;top:8%;background:#ffe9a8;animation-delay:-5s}
+.soon-bg i:nth-child(3){width:280px;height:280px;right:-60px;bottom:-80px;background:#ffc1d6;animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,28px) scale(1.12)}}
+.soon-copy>*{animation:riseIn .7s cubic-bezier(.2,.7,.2,1) both}
+.soon-copy>:nth-child(1){animation-delay:.05s}.soon-copy>:nth-child(2){animation-delay:.14s}.soon-copy>:nth-child(3){animation-delay:.23s}.soon-copy>:nth-child(4){animation-delay:.32s}.soon-copy>:nth-child(5){animation-delay:.41s}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero.soon .waitlist{padding:16px 16px 12px;border-radius:26px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid #ffe3d5;box-shadow:var(--sh)}
+.soon-free{display:inline-block;margin:18px 0 0;padding:6px 16px;border-radius:999px;background:#ffe9dd;color:var(--peach-d);font-weight:800;font-size:.9rem}
+@media(max-width:760px){.hero.soon .waitlist{margin-inline:auto}.soon-free{margin-top:14px}}
+
+.wl-msg:empty{display:none}
+.hero.soon .waitlist{padding-bottom:14px}
+.waitlist{scroll-margin-top:240px}
